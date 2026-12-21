@@ -31,10 +31,10 @@ CREATE TABLE incidencias (
 
 -- DATOS DE EJEMPLO
 
-INSERT INTO usuarios (nombre, email) VALUES
-    ('Ana García', 'ana.garcia@example.com'),
-    ('Carlos López', 'carlos.lopez@example.com'),
-    ('María Sánchez', 'maria.sanchez@example.com');
+INSERT INTO usuarios (id, nombre, email) VALUES
+    (1, 'Ana García', 'ana.garcia@example.com'),
+    (2, 'Carlos López', 'carlos.lopez@example.com'),
+    (3, 'María Sánchez', 'maria.sanchez@example.com');
 
 INSERT INTO incidencias (
     titulo,

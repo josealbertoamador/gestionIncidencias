@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de incidencias</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <script src="/js/incidencias.js" defer></script>
+</head>
+<body>
+
+    <div class="aplicacion">
+
+        <header class="cabecera">
+            <div>
+                <h1>Gestión de incidencias</h1>
+                <p>Panel de seguimiento de incidencias técnicas</p>
+            </div>
+
+            <button id="btnNuevaIncidencia" class="btn-principal">
+                + Nueva incidencia
+            </button>
+        </header>
+
+        <main>
+
+            <section class="resumen">
+                <article class="tarjeta-resumen">
+                    <span>Total de incidencias</span>
+                    <strong id="totalIncidencias">0</strong>
+                </article>
+
+                <article class="tarjeta-resumen">
+                    <span>Abiertas</span>
+                    <strong id="incidenciasAbiertas">0</strong>
+                </article>
+
+                <article class="tarjeta-resumen">
+                    <span>En curso</span>
+                    <strong id="incidenciasEnCurso">0</strong>
+                </article>
+
+                <article class="tarjeta-resumen">
+                    <span>Cerradas</span>
+                    <strong id="incidenciasCerradas">0</strong>
+                </article>
+            </section>
+
+            <section class="panel-incidencias">
+
+                <div class="panel-cabecera">
+                    <div>
+                        <h2>Listado de incidencias</h2>
+                        <p>Consulta y filtra las incidencias registradas.</p>
+                    </div>
+
+                    <div class="filtro">
+                        <label for="filtroEstado">Filtrar por estado</label>
+                        <select id="filtroEstado">
+                            <option value="">Todos los estados</option>
+                            <option value="1">Abierta</option>
+                            <option value="2">En curso</option>
+                            <option value="3">Cerrada</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div id="mensajeError" class="mensaje error oculto"></div>
+                <div id="mensajeExito" class="mensaje exito oculto"></div>
+
+                <div class="tabla-contenedor">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Título</th>
+                                <th>Prioridad</th>
+                                <th>Estado</th>
+                                <th>Fecha de creación</th>
+                                <th>Usuario asignado</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="tablaIncidencias">
+                            <tr>
+                                <td colspan="6" class="sin-resultados">
+                                    Cargando incidencias...
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
+
+        <footer>
+            Gestión de incidencias técnicas
+        </footer>
+
+    </div>
+
+    <dialog id="modalIncidencia">
+        <form id="formularioIncidencia">
+
+            <div class="modal-cabecera">
+                <h2>Nueva incidencia</h2>
+                <button type="button" id="btnCerrarModal"
+                        class="btn-cerrar" aria-label="Cerrar">×</button>
+            </div>
+
+            <label for="titulo">Título *</label>
+            <input type="text" id="titulo" maxlength="100" required>
+
+            <label for="descripcion">Descripción</label>
+            <textarea id="descripcion" rows="4" maxlength="2000"></textarea>
+
+            <label for="prioridad">Prioridad *</label>
+            <select id="prioridad" required>
+                <option value="">Selecciona una prioridad</option>
+                <option value="1">Baja</option>
+                <option value="2">Media</option>
+                <option value="3">Alta</option>
+            </select>
+
+            <label for="usuarioAsignadoId">Usuario asignado</label>
+            <select id="usuarioAsignadoId">
+                <option value="">Sin asignar</option>
+                <option value="1">Ana García</option>
+                <option value="2">Carlos López</option>
+                <option value="3">María Sánchez</option>
+            </select>
+
+            <div class="modal-acciones">
+                <button type="button" id="btnCancelar"
+                        class="btn-secundario">Cancelar</button>
+                <button type="submit" class="btn-principal">
+                    Crear incidencia
+                </button>
+            </div>
+
+        </form>
+    </dialog>
+
+</body>
+</html>
